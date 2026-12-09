@@ -16,9 +16,11 @@ npm run dev
 
 Mở trình duyệt tại `http://localhost:3000`.
 
-## Deploy lên Vercel
+## Lưu trữ Link chia sẻ (`/v/[id]`) với Supabase (Wasmer / Vercel)
 
-1. Kết nối repository này trên [Vercel](https://vercel.com/new) (Framework Preset: **Next.js**).
-2. Nhấn **Deploy** (không cần biến môi trường bắt buộc để chạy Studio & xuất GIF/WebM).
+Khi deploy lên nền tảng serverless/edge như **Wasmer** hoặc **Vercel**, thêm 2 biến môi trường sau để link `/v/[id]` được lưu vĩnh viễn vào bảng `public.noel_cards` trên Supabase:
 
-> **Lưu ý về lưu trữ Link chia sẻ (`/v/[id]`):** Hiện tại `src/lib/storage.ts` sử dụng filesystem cục bộ (`data/cards` ở local hoặc `/tmp/noel-cards` trên Vercel). Trên môi trường serverless như Vercel, `/tmp` chỉ mang tính tạm thời theo từng instance — để link `/v/[id]` lưu vĩnh viễn trên production, bạn có thể thay phần triển khai `CardStore` trong `src/lib/storage.ts` bằng **Supabase**, **Upstash Redis**, hoặc **Vercel KV**.
+- `SUPABASE_URL`: URL project Supabase của bạn (ví dụ `https://<project-ref>.supabase.co`)
+- `SUPABASE_KEY`: Publishable key (`sb_publishable_...`) hoặc Anon/Service Role key
+
+Nếu không cấu hình 2 biến trên, ứng dụng sẽ tự fallback về lưu file cục bộ (`data/cards` ở local hoặc thư mục tạm trên server).
