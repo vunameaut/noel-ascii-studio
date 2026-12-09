@@ -137,13 +137,9 @@ export default function AsciiCanvasPlayer({
       lastFrameTsRef.current = now;
 
       let nextT = timeRef.current + dt;
-      if (nextT >= config.duration) {
-        if (loop) {
-          nextT = 0;
-        } else {
-          nextT = config.duration;
-          setIsPlaying(false);
-        }
+      if (!loop && nextT >= config.duration) {
+        nextT = config.duration;
+        setIsPlaying(false);
       }
       timeRef.current = nextT;
       setCurrentTime(nextT);
@@ -244,14 +240,16 @@ export default function AsciiCanvasPlayer({
             min={0}
             max={config.duration}
             step={0.05}
-            value={currentTime}
+            value={Math.min(currentTime, config.duration)}
             onChange={handleScrub}
             className="min-w-0 flex-1 cursor-pointer"
             aria-label="Thanh tua thời gian"
           />
 
           <span className="shrink-0 font-mono text-[11px] tabular-nums text-slate-400 sm:text-xs">
-            {currentTime.toFixed(1)}s/{config.duration.toFixed(1)}s
+            {currentTime < config.duration
+              ? `${currentTime.toFixed(1)}s/${config.duration.toFixed(1)}s`
+              : `${config.duration.toFixed(1)}s / ∞`}
           </span>
         </div>
       )}
