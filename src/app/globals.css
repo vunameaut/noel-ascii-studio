@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #07080c;
+  color: #f1f5f9;
+}
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
+/* Custom sleek range input with comfortable mobile touch thumb */
+input[type="range"] {
+  accent-color: #fbbf24;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.14);
+  height: 6px;
+  border-radius: 9999px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  border: 2px solid #07080c;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  border: 2px solid #07080c;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
+  cursor: pointer;
+}
